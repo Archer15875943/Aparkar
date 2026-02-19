@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Parking Puerto Venecia - Aparkar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color:#f4f4f4;
+}
+
+header{
+    background-color:#1e3a8a;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+header img{
+    width:60px;
+    display:block;
+    margin:auto;
+    border-radius:10px;
+}
+
+header h1{
+    font-size:28px;
+    margin:10px 0 0 0;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    margin-top:20px;
+}
+
+.section{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0px 0px 10px rgba(0,0,0,0.1);
+    margin-bottom:20px;
+}
+
+.section h2{
+    margin-top:0;
+    color:#1e3a8a;
+}
+
+.section h3{
+    color:#2563eb;
+}
+
+.section p, .section label{
+    margin:8px 0;
+}
+
+input, select{
+    width:100%;
+    padding:8px;
+    margin-bottom:12px;
+    border-radius:5px;
+    border:1px solid #ccc;
+    box-sizing:border-box;
+}
+
+button{
+    background-color:#1e3a8a;
+    color:white;
+    border:none;
+    padding:10px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background-color:#0f2a66;
+}
+
+/* Info rápida del parking */
+.info-box ul{
+    list-style-type: disc;
+    margin-left:20px;
+}
+
+/* MINI MAPA */
+.mini-map{
+    width:100%;
+    height:300px;
+    border-radius:10px;
+    overflow:hidden;
+    margin-bottom:15px;
+}
+
+.mini-map iframe{
+    width:100%;
+    height:100%;
+    border:0;
+}
+
+/* ESTILO DE TARIFAS */
+.tarifa li{
+    margin-bottom:6px;
+    font-size:15px;
+}
+
+.tarifa li span.parentesis{
+    font-size:12px; /* Más pequeño para paréntesis */
+    color:#555;
+}
+
+.tarifa li span.precio{
+    color:red; /* Precio en rojo */
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="Foto.jpg" alt="Logo Aparkar">
+    <h1>APARKAR</h1>
+</header>
+
+<div class="container">
+
+    <!-- INFORMACIÓN DEL PARKING -->
+    <div class="section">
+        <h2>Parking Puerto Venecia</h2>
+        <p><strong>Dirección:</strong> Av. Ciudad de Soria, s/n, 50012 Zaragoza</p>
+        <p><strong>Plazas disponibles:</strong> <span id="plazas">45</span></p>
+
+        <h3>Tarifas y servicios:</h3>
+        <ul class="tarifa">
+            <li><strong>Reserva Estándar</strong> (<span class="parentesis">2 horas</span>) : <span class="precio">3,80 €</span></li>
+            <li><strong>Reserva Larga</strong> (<span class="parentesis">4 horas</span>) : <span class="precio">6,50 €</span></li>
+            <li><strong>Extensión</strong> (<span class="parentesis">1 hora adicional</span>) : <span class="precio">1,70 €</span></li>
+            <li><strong>Cancelación fuera de plazo</strong> : <span class="precio">1,00 €</span></li>
+            <li><strong>Parking Nocturno</strong> (<span class="parentesis">12 horas</span>) : <span class="precio">8,00 €</span></li>
+        </ul>
+
+        <div class="mini-map">
+            <iframe 
+            src="https://maps.google.com/maps?q=Puerto%20Venecia%20Zaragoza&t=&z=16&ie=UTF8&iwloc=&output=embed">
+            </iframe>
+        </div>
+    </div>
+
+    <!-- FORMULARIO DE RESERVA -->
+    <div class="section">
+        <h2>Reservar Plaza</h2>
+        <form onsubmit="realizarReserva(event)">
+            <label>Nombre</label>
+            <input type="text" required>
+
+            <label>Email</label>
+            <input type="email" required>
+
+            <label>Fecha</label>
+            <input type="date" required>
+
+            <label>Hora de llegada</label>
+            <input type="time" required>
+
+            <label>Duración (horas)</label>
+            <select required>
+                <option value="1">1 hora</option>
+                <option value="2">2 horas</option>
+                <option value="3">3 horas</option>
+                <option value="4">4 horas</option>
+                <option value="5">5 horas</option>
+            </select>
+
+            <label>Método de pago</label>
+            <select required>
+                <option>Tarjeta de crédito</option>
+                <option>PayPal</option>
+                <option>Bizum</option>
+            </select>
+
+            <button type="submit">Reservar y Pagar</button>
+        </form>
+    </div>
+
+    <!-- INFORMACIÓN ADICIONAL -->
+    <div class="section">
+        <h2>Información adicional</h2>
+        <p><strong>Horarios:</strong> 24h todos los días.</p>
+        <p><strong>Teléfono de contacto:</strong> 615 536 171</p>
+        <p><strong>Normas del parking:</strong></p>
+        <ul>
+            <li>Prohibido estacionar fuera de las plazas marcadas.</li>
+            <li>No se aceptan animales sueltos.</li>
+            <li>Respeta las indicaciones del personal del parking.</li>
+            <li>La reserva garantiza plaza, pero no lugar específico dentro del parking.</li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+function realizarReserva(event){
+    event.preventDefault();
+    alert("¡Reserva realizada correctamente en Puerto Venecia! Redirigiendo al pago...");
+    window.location.href = "pago.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Política de Cancelación - Aparkar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color:#f4f4f4;
+}
+
+header{
+    background: linear-gradient(135deg,#1e3a8a,#2563eb);
+    color:white;
+    text-align:center;
+    padding:50px 15px 30px 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+header img{
+    width:70px;
+    display:block;
+    margin:auto;
+    border-radius:10px;
+}
+
+header h1{
+    font-size:36px;
+    margin:15px 0 5px 0;
+}
+
+header p{
+    font-size:16px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    margin-top:30px;
+}
+
+/* Secciones blancas */
+.section{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.15);
+    margin-bottom:25px;
+}
+
+.section h2{
+    color:#1e3a8a;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.section p{
+    margin:10px 0;
+    line-height:1.5;
+}
+
+/* Lista de política de cancelación */
+.politica ul{
+    list-style-type: disc;
+    margin-left:20px;
+}
+
+/* Consejos */
+.consejos{
+    background:#f0f9ff;
+    padding:15px;
+    border-left:5px solid #2563eb;
+    border-radius:8px;
+    margin-top:15px;
+}
+
+button{
+    background: linear-gradient(135deg,#1e3a8a,#2563eb);
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    display:block;
+    margin:20px auto 0 auto;
+    transition: all 0.3s ease;
+}
+
+button:hover{
+    background: linear-gradient(135deg,#2563eb,#1e3a8a);
+    transform: translateY(-3px);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="Foto.jpg" alt="Logo Aparkar">
+    <h1>APARKAR</h1>
+    <p>Conoce nuestra política de cancelación y asegura tu reserva sin sorpresas</p>
+</header>
+
+<div class="container">
+
+    <!-- INTRO -->
+    <div class="section">
+        <h2>Política de Cancelación</h2>
+        <p>En Aparkar queremos ofrecerte flexibilidad y seguridad. Aquí te explicamos cómo funciona nuestra política de cancelación para que puedas gestionar tus reservas sin problemas.</p>
+    </div>
+
+    <!-- DETALLES DE CANCELACIÓN -->
+    <div class="section politica">
+        <h2>Detalles de cancelación</h2>
+        <ul>
+            <li><strong>Cancelación gratuita:</strong> Puedes cancelar tu reserva hasta 2 horas antes de la hora de entrada sin ningún cargo.</li>
+            <li><strong>Cancelación fuera de plazo:</strong> Si cancelas menos de 2 horas antes, se aplicará un cargo de 1,00 € por reserva.</li>
+            <li><strong>Reserva no utilizada:</strong> Si no llegas a tu reserva y no cancelas, se cobrará el importe correspondiente a la duración seleccionada.</li>
+            <li><strong>Reservas nocturnas:</strong> Para reservas que incluyan servicio nocturno, la cancelación fuera de plazo se cobrará a 8,00 €.</li>
+        </ul>
+    </div>
+
+    <!-- CONSEJOS -->
+    <div class="section consejos">
+        <h3>Consejos sobre cancelaciones</h3>
+        <ul>
+            <li>Revisa siempre la hora de tu reserva para no perder la cancelación gratuita.</li>
+            <li>En caso de cambios, cancela primero y vuelve a reservar si es necesario.</li>
+            <li>Si tienes dudas sobre cargos por cancelación, contacta con nuestro soporte.</li>
+        </ul>
+    </div>
+
+    <!-- FORMULARIO DE CONSULTA -->
+    <div class="section">
+        <h2>¿Tienes dudas sobre la política de cancelación?</h2>
+        <p>Déjanos tu consulta y nuestro equipo de soporte te responderá rápidamente:</p>
+        <form onsubmit="enviarConsulta(event)">
+            <label>Nombre</label>
+            <input type="text" required>
+
+            <label>Email</label>
+            <input type="email" required>
+
+            <label>Mensaje</label>
+            <textarea style="width:100%; padding:8px; margin-top:8px; border-radius:5px; border:1px solid #ccc;" rows="4" required></textarea>
+
+            <button type="submit">Enviar Consulta</button>
+        </form>
+    </div>
+
+</div>
+
+<script>
+function enviarConsulta(event){
+    event.preventDefault();
+    alert("¡Mensaje enviado correctamente! Nuestro equipo de soporte te responderá pronto.");
+}
+</script>
+
+</body>
+</html>

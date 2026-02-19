@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Centro de Soporte - Aparkar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color:#f4f4f4;
+}
+
+header{
+    background: linear-gradient(135deg,#1e3a8a,#2563eb);
+    color:white;
+    text-align:center;
+    padding:50px 15px 30px 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+header img{
+    width:70px;
+    display:block;
+    margin:auto;
+    border-radius:10px;
+}
+
+header h1{
+    font-size:36px;
+    margin:15px 0 5px 0;
+}
+
+header p{
+    font-size:16px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    margin-top:30px;
+}
+
+/* Secciones blancas */
+.section{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.15);
+    margin-bottom:25px;
+}
+
+.section h2{
+    color:#1e3a8a;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.section p{
+    margin:10px 0;
+    line-height:1.5;
+}
+
+/* FAQ estilo acordeón */
+.faq-item{
+    margin-bottom:15px;
+    border-bottom:1px solid #ccc;
+}
+
+.faq-item button{
+    width:100%;
+    background:#1e3a8a;
+    color:white;
+    border:none;
+    padding:12px;
+    text-align:left;
+    font-weight:bold;
+    border-radius:8px;
+    cursor:pointer;
+    transition: all 0.3s ease;
+}
+
+.faq-item button:hover{
+    background:#2563eb;
+}
+
+.faq-item .answer{
+    display:none;
+    padding:12px;
+    background:#f0f9ff;
+    border-left:4px solid #2563eb;
+    margin-top:5px;
+    border-radius:5px;
+}
+
+/* Formulario de soporte */
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+    box-sizing:border-box;
+}
+
+button.submit-btn{
+    background: linear-gradient(135deg,#1e3a8a,#2563eb);
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    display:block;
+    margin:20px auto 0 auto;
+    transition: all 0.3s ease;
+}
+
+button.submit-btn:hover{
+    background: linear-gradient(135deg,#2563eb,#1e3a8a);
+    transform: translateY(-3px);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="Foto.jpg" alt="Logo Aparkar">
+    <h1>APARKAR</h1>
+    <p>Centro de soporte: Resolvemos tus dudas y problemas rápidamente</p>
+</header>
+
+<div class="container">
+
+    <!-- INTRO -->
+    <div class="section">
+        <h2>Bienvenido al Centro de Soporte</h2>
+        <p>Aquí encontrarás respuestas a las consultas más frecuentes y podrás enviar tus dudas directamente a nuestro equipo de soporte.</p>
+    </div>
+
+    <!-- FAQ -->
+    <div class="section">
+        <h2>Preguntas Frecuentes</h2>
+
+        <div class="faq-item">
+            <button onclick="toggleAnswer(this)">¿Cómo puedo reservar una plaza?</button>
+            <div class="answer">Puedes reservar una plaza a través de nuestra web, seleccionando el parking deseado y completando el formulario de reserva.</div>
+        </div>
+
+        <div class="faq-item">
+            <button onclick="toggleAnswer(this)">¿Puedo cancelar mi reserva?</button>
+            <div class="answer">Sí, puedes cancelar tu reserva siguiendo nuestra polótica de cancelación. Consulta nuestra página de política de cancelación para más detalles.</div>
+        </div>
+
+        <div class="faq-item">
+            <button onclick="toggleAnswer(this)">Métodos de pago aceptados</button>
+            <div class="answer">Aceptamos tarjeta de crédito, PayPal y Bizum. Todos los pagos son seguros y encriptados.</div>
+        </div>
+
+        <div class="faq-item">
+            <button onclick="toggleAnswer(this)">¿Qué hago si tengo problemas al acceder al parking?</button>
+            <div class="answer">Si encuentras algún problema, contacta con nuestro soporte inmediatamente mediante el formulario a continuación o por teléfono.</div>
+        </div>
+    </div>
+
+    <!-- FORMULARIO DE SOPORTE -->
+    <div class="section">
+        <h2>Enviar una consulta al soporte</h2>
+        <form onsubmit="enviarSoporte(event)">
+            <label>Nombre</label>
+            <input type="text" required>
+
+            <label>Email</label>
+            <input type="email" required>
+
+            <label>Asunto</label>
+            <input type="text" required>
+
+            <label>Mensaje</label>
+            <textarea rows="5" required></textarea>
+
+            <button type="submit" class="submit-btn">Enviar Consulta</button>
+        </form>
+    </div>
+
+</div>
+
+<script>
+function toggleAnswer(button){
+    const answer = button.nextElementSibling;
+    if(answer.style.display === "block"){
+        answer.style.display = "none";
+    } else {
+        answer.style.display = "block";
+    }
+}
+
+function enviarSoporte(event){
+    event.preventDefault();
+    alert("¡Consulta enviada correctamente! Nuestro equipo de soporte te responderá pronto.");
+}
+</script>
+
+</body>
+</html>

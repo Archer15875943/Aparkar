@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Aparkar Premium - Suscripción</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin:0;
+    padding:0;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background: #f4f6f8;
+    color: #333;
+}
+
+header {
+    background: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 20px 10px;
+}
+
+header img {
+    width: 70px;
+    border-radius: 10px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-top: 10px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.hero h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 16px;
+    color: #555;
+}
+
+.plans {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+
+.plan {
+    background: white;
+    flex: 1 1 280px;
+    max-width: 320px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.plan:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.plan h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #1e3a8a;
+}
+
+.plan p {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.plan button {
+    background-color: #1e3a8a;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.plan button:hover {
+    background-color: #0f2a66;
+}
+
+form {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    max-width: 500px;
+    margin: 0 auto 50px auto;
+}
+
+form h2 {
+    text-align: center;
+    color: #1e3a8a;
+    margin-bottom: 25px;
+}
+
+form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+form input, form select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+form button {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+}
+
+footer {
+    background: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 20px 10px;
+}
+
+footer p {
+    font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <img src="Foto.jpg" alt="Logo Aparkar">
+    <h1>APARKAR PREMIUM</h1>
+</header>
+
+<div class="container">
+    <div class="hero">
+        <h2>Únete a Aparkar Premium</h2>
+        <p>Disfruta de reservas rápidas, descuentos exclusivos y acceso prioritario a todos nuestros parkings en Zaragoza.</p>
+    </div>
+
+    <div class="plans">
+        <div class="plan">
+            <h3>Mensual</h3>
+            <p>4,99€ / mes</p>
+            <p>Disfruta de todas las ventajas durante un mes completo.</p>
+            <button onclick="irFormulario('Mensual')">Suscribirme</button>
+        </div>
+        <div class="plan">
+            <h3>Anual</h3>
+            <p>44,99€ / año</p>
+            <p>Ahorra més y disfruta de beneficios premium durante todo el año.</p>
+            <button onclick="irFormulario('Anual')">Suscribirme</button>
+        </div>
+    </div>
+
+    <form id="formSuscripcion" onsubmit="enviarSuscripcion(event)">
+        <h2>Formulario de Suscripción</h2>
+        <label>Nombre completo</label>
+        <input type="text" required>
+
+        <label>Email</label>
+        <input type="email" required>
+
+        <label>Plan seleccionado</label>
+        <select id="planSelect" required>
+            <option value="">--Selecciona tu plan--</option>
+            <option value="Mensual">Mensual - 4,99€</option>
+            <option value="Anual">Anual - 44,99€</option>
+        </select>
+
+        <label>Método de pago</label>
+        <select required>
+            <option>Tarjeta de crédito</option>
+            <option>PayPal</option>
+            <option>Bizum</option>
+        </select>
+
+        <button type="submit">Confirmar Suscripción</button>
+    </form>
+</div>
+
+<footer>
+    <p>&copy; 2026 Aparkar. Todos los derechos reservados. | Contacto: soporte@aparcar.com</p>
+</footer>
+
+<script>
+function irFormulario(plan){
+    document.getElementById('planSelect').value = plan;
+    window.scrollTo({ top: document.getElementById('formSuscripcion').offsetTop, behavior: 'smooth' });
+}
+
+function enviarSuscripcion(event){
+    event.preventDefault();
+    alert("¡Gracias por suscribirte a Aparkar Premium!");
+    // Aquí puedes redirigir a tu pasarela de pago
+    // window.location.href = "pago.html";
+}
+</script>
+
+</body>
+</html>

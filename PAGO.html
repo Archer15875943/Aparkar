@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Métodos de Pago - Aparkar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color:#f4f4f4;
+}
+
+header{
+    background: linear-gradient(135deg,#1e3a8a,#2563eb);
+    color:white;
+    text-align:center;
+    padding:50px 15px 30px 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+header img{
+    width:70px;
+    display:block;
+    margin:auto;
+    border-radius:10px;
+}
+
+header h1{
+    font-size:36px;
+    margin:15px 0 5px 0;
+}
+
+header p{
+    font-size:16px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    margin-top:30px;
+}
+
+/* Secciones blancas */
+.section{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.15);
+    margin-bottom:25px;
+}
+
+.section h2{
+    color:#1e3a8a;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.section p{
+    margin:10px 0;
+    line-height:1.5;
+}
+
+/* Lista de métodos de pago */
+.metodos{
+    display:flex;
+    flex-direction: column;
+    gap:15px;
+}
+
+.metodo{
+    display:flex;
+    align-items:center;
+    background:#e0e7ff;
+    padding:15px;
+    border-radius:8px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.metodo:hover{
+    transform: translateY(-3px);
+}
+
+.metodo-icon{
+    font-size:30px;
+    margin-right:15px;
+    color:#2563eb;
+}
+
+.metodo-info h3{
+    margin:0 0 5px 0;
+}
+
+.metodo-info p{
+    margin:0;
+    font-size:14px;
+}
+
+/* Consejos de pago */
+.consejos{
+    background:#f0f9ff;
+    padding:15px;
+    border-left:5px solid #2563eb;
+    border-radius:8px;
+    margin-top:15px;
+}
+
+button{
+    background: linear-gradient(135deg,#1e3a8a,#2563eb);
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    display:block;
+    margin:20px auto 0 auto;
+    transition: all 0.3s ease;
+}
+
+button:hover{
+    background: linear-gradient(135deg,#2563eb,#1e3a8a);
+    transform: translateY(-3px);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="Foto.jpg" alt="Logo Aparkar">
+    <h1>APARKAR</h1>
+    <p>Descubre todas las opciones de pago disponibles para tus reservas</p>
+</header>
+
+<div class="container">
+
+    <!-- INTRO -->
+    <div class="section">
+        <h2>Métodos de Pago</h2>
+        <p>En Aparkar nos aseguramos de que pagar tu reserva sea fácil, rápido y seguro. Disponemos de varias opciones adaptadas a tus necesidades.</p>
+    </div>
+
+    <!-- MÉTODOS DE PAGO -->
+    <div class="section metodos">
+        <div class="metodo">
+            <div class="metodo-icon">??</div>
+            <div class="metodo-info">
+                <h3>Tarjeta de Crédito / Débito</h3>
+                <p>Paga de manera segura con Visa, Mastercard o cualquier tarjeta bancaria. Confirmación inmediata.</p>
+            </div>
+        </div>
+        <div class="metodo">
+            <div class="metodo-icon">??</div>
+            <div class="metodo-info">
+                <h3>Bizum</h3>
+                <p>Realiza el pago directamente desde tu móvil. Simple, rápido y sin comisiones.</p>
+            </div>
+        </div>
+        <div class="metodo">
+            <div class="metodo-icon">???</div>
+            <div class="metodo-info">
+                <h3>PayPal</h3>
+                <p>Usa tu cuenta de PayPal para un pago seguro y rápido. Compatible con tarjetas y saldo PayPal.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONSEJOS -->
+    <div class="section consejos">
+        <h3>Consejos de pago</h3>
+        <ul>
+            <li>Revisa siempre los datos de tu reserva antes de pagar.</li>
+            <li>Para pagos con tarjeta, asegúrate de tener saldo suficiente y tu tarjeta activa.</li>
+            <li>Con Bizum, utiliza siempre el número oficial de Aparkar para transferencias.</li>
+            <li>PayPal ofrece protección adicional en caso de incidencias con la reserva.</li>
+        </ul>
+    </div>
+
+    <!-- FORMULARIO DE CONSULTA -->
+    <div class="section">
+        <h2>¿Tienes dudas sobre el pago?</h2>
+        <p>Déjanos tu consulta y te responderemos a la mayor brevedad:</p>
+        <form onsubmit="enviarConsulta(event)">
+            <label>Nombre</label>
+            <input type="text" required>
+
+            <label>Email</label>
+            <input type="email" required>
+
+            <label>Mensaje</label>
+            <textarea style="width:100%; padding:8px; margin-top:8px; border-radius:5px; border:1px solid #ccc;" rows="4" required></textarea>
+
+            <button type="submit">Enviar Consulta</button>
+        </form>
+    </div>
+
+</div>
+
+<script>
+function enviarConsulta(event){
+    event.preventDefault();
+    alert("¡Mensaje enviado correctamente! Nuestro equipo de soporte te responderá pronto.");
+}
+</script>
+
+</body>
+</html>

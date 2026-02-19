@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cómo Reservar - Aparkar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color:#f4f4f4;
+}
+
+header{
+    background: linear-gradient(135deg,#1e3a8a,#2563eb);
+    color:white;
+    text-align:center;
+    padding:50px 15px 30px 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+header img{
+    width:70px;
+    display:block;
+    margin:auto;
+    border-radius:10px;
+}
+
+header h1{
+    font-size:36px;
+    margin:15px 0 5px 0;
+}
+
+header p{
+    font-size:16px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    margin-top:30px;
+}
+
+/* Secciones blancas */
+.section{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.15);
+    margin-bottom:25px;
+}
+
+.section h2{
+    color:#1e3a8a;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.section p{
+    margin:10px 0;
+    line-height:1.5;
+}
+
+.section ul{
+    list-style-type: disc;
+    margin-left:20px;
+}
+
+button{
+    background: linear-gradient(135deg,#1e3a8a,#2563eb);
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    display:block;
+    margin:20px auto 0 auto;
+    transition: all 0.3s ease;
+}
+
+button:hover{
+    background: linear-gradient(135deg,#2563eb,#1e3a8a);
+    transform: translateY(-3px);
+}
+
+/* Pasos de reserva */
+.pasos{
+    display:flex;
+    flex-direction: column;
+    gap:15px;
+}
+
+.paso{
+    background:#e0e7ff;
+    padding:15px;
+    border-radius:8px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.paso:hover{
+    transform: translateY(-3px);
+}
+
+/* Consejos adicionales */
+.consejos{
+    background:#f0f9ff;
+    padding:15px;
+    border-left:5px solid #2563eb;
+    border-radius:8px;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="Foto.jpg" alt="Logo Aparkar">
+    <h1>APARKAR</h1>
+    <p>Aprende a reservar tu plaza de aparcamiento de forma fácil y rápida</p>
+</header>
+
+<div class="container">
+
+    <!-- INTRO -->
+    <div class="section">
+        <h2>Cómo Reservar</h2>
+        <p>En Aparkar, reservar tu plaza nunca ha sido tan sencillo. Sigue estos pasos y asegúrate de asegurar tu lugar de forma rápida y segura:</p>
+    </div>
+
+    <!-- PASOS -->
+    <div class="section pasos">
+        <div class="paso">
+            <h3>Paso 1: Selecciona tu parking</h3>
+            <p>Elige entre nuestros parkings disponibles en Zaragoza: Paseo Independencia, Plaza del Pilar o Puerto Venecia.</p>
+        </div>
+        <div class="paso">
+            <h3>Paso 2: Indica la fecha y hora</h3>
+            <p>Selecciona el día y la hora de llegada, así como la duración estimada de tu estancia.</p>
+        </div>
+        <div class="paso">
+            <h3>Paso 3: Completa tus datos</h3>
+            <p>Introduce tu nombre, email y tipo de vehículo para garantizar tu reserva.</p>
+        </div>
+        <div class="paso">
+            <h3>Paso 4: Elige método de pago</h3>
+            <p>Disponemos de pagos con tarjeta, PayPal y Bizum. Confirma tu pago de forma segura.</p>
+        </div>
+        <div class="paso">
+            <h3>Paso 5: Confirma tu reserva</h3>
+            <p>Una vez confirmado, recibirás un email con los detalles de tu reserva y la plaza asignada.</p>
+        </div>
+    </div>
+
+    <!-- CONSEJOS -->
+    <div class="section consejos">
+        <h3>Consejos útiles</h3>
+        <ul>
+            <li>Llega 5 minutos antes de la hora de entrada para facilitar tu acceso.</li>
+            <li>Revisa los detalles de tu reserva en el email de confirmación.</li>
+            <li>En caso de cancelación, hazlo dentro del plazo permitido para evitar cargos.</li>
+            <li>Recuerda que la reserva garantiza plaza, no lugar exacto dentro del parking.</li>
+        </ul>
+    </div>
+
+    <!-- FORMULARIO DE CONSULTA -->
+    <div class="section">
+        <h2>¿Tienes dudas?</h2>
+        <p>Si tienes alguna pregunta sobre cómo reservar, déjanos tu mensaje y te responderemos lo antes posible:</p>
+        <form onsubmit="enviarConsulta(event)">
+            <label>Nombre</label>
+            <input type="text" required>
+
+            <label>Email</label>
+            <input type="email" required>
+
+            <label>Mensaje</label>
+            <textarea style="width:100%; padding:8px; margin-top:8px; border-radius:5px; border:1px solid #ccc;" rows="4" required></textarea>
+
+            <button type="submit">Enviar Consulta</button>
+        </form>
+    </div>
+
+</div>
+
+<script>
+function enviarConsulta(event){
+    event.preventDefault();
+    alert("¡Mensaje enviado correctamente! Nuestro equipo de soporte te responderá pronto.");
+}
+</script>
+
+</body>
+</html>

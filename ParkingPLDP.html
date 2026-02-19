@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Parking Plaza del Pilar - Aparkar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color:#f4f4f4;
+}
+
+header{
+    background-color:#1e3a8a;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+header img{
+    width:60px;
+    display:block;
+    margin:auto;
+    border-radius:10px;
+}
+
+header h1{
+    font-size:28px;
+    margin:10px 0 0 0;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    margin-top:20px;
+}
+
+.section{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    margin-bottom:20px;
+}
+
+.section h2{
+    margin-top:0;
+}
+
+.section p, .section label{
+    margin:8px 0;
+}
+
+input, select{
+    width:100%;
+    padding:8px;
+    margin-bottom:12px;
+}
+
+button{
+    background-color:#1e3a8a;
+    color:white;
+    border:none;
+    padding:10px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background-color:#0f2a66;
+}
+
+/* NUEVOS ESTILOS */
+.paren{
+    font-size:13px;
+    color:#555;
+}
+
+.precio{
+    color:red;
+    font-weight:bold;
+}
+
+/* Info rápida del parking */
+.info-box ul{
+    list-style-type: disc;
+    margin-left:20px;
+}
+
+/* Mapa pequeño del parking */
+.mini-map{
+    width:100%;
+    height:300px;
+    border-radius:10px;
+    overflow:hidden;
+    margin-bottom:15px;
+}
+
+.mini-map iframe{
+    width:100%;
+    height:100%;
+    border:0;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="Foto.jpg" alt="Logo Aparkar">
+    <h1>APARKAR</h1>
+</header>
+
+<div class="container">
+
+    <!-- INFORMACIÓN DEL PARKING -->
+    <div class="section">
+        <h2>Parking Plaza del Pilar</h2>
+        <p><strong>Dirección:</strong> Plaza del Pilar, 50001 Zaragoza</p>
+        <p><strong>Plazas disponibles:</strong> <span id="plazas">12</span></p>
+
+        <h3>Tarifas y servicios:</h3>
+        <ul>
+            <li><strong>Reserva Estándar</strong> 
+                <span class="paren">(2 horas)</span> : 
+                <span class="precio">3,80 €</span>
+            </li>
+
+            <li><strong>Reserva Larga</strong>  
+                <span class="paren">(4 horas)</span> : 
+                <span class="precio">6,50 €</span>
+            </li>
+
+            <li><strong>Extensión</strong>  
+                <span class="paren">(1 hora adicional)</span> : 
+                <span class="precio">1,70 €</span>
+            </li>
+
+            <li><strong>Cancelación fuera de plazo</strong> : 
+                <span class="precio">1,00 €</span>
+            </li>
+
+            <li><strong>Parking Nocturno</strong>  
+                <span class="paren">(12 horas)</span> : 
+                <span class="precio">8,00 €</span>
+            </li>
+        </ul>
+
+        <h3>Servicios incluidos:</h3>
+        <ul>
+            <li>Reserva garantizada</li>
+            <li>Acceso 24h</li>
+            <li>Cancelación gratuita</li>
+            <li>Soporte inmediato</li>
+            <li>Zona cubierta</li>
+        </ul>
+
+        <div class="mini-map">
+            <iframe 
+            src="https://maps.google.com/maps?q=plaza%20del%20pilar%2C%20zaragoza&t=&z=16&ie=UTF8&iwloc=&output=embed">
+            </iframe>
+        </div>
+    </div>
+
+    <!-- FORMULARIO DE RESERVA -->
+    <div class="section">
+        <h2>Reservar Plaza</h2>
+        <form onsubmit="realizarReserva(event)">
+            <label>Nombre</label>
+            <input type="text" required>
+
+            <label>Email</label>
+            <input type="email" required>
+
+            <label>Fecha</label>
+            <input type="date" required>
+
+            <label>Hora de llegada</label>
+            <input type="time" required>
+
+            <label>Duración (horas)</label>
+            <select required>
+                <option value="1">1 hora</option>
+                <option value="2">2 horas</option>
+                <option value="3">3 horas</option>
+                <option value="4">4 horas</option>
+                <option value="5">5 horas</option>
+            </select>
+
+            <label>Método de pago</label>
+            <select required>
+                <option>Tarjeta de crédito</option>
+                <option>PayPal</option>
+                <option>Bizum</option>
+            </select>
+
+            <button type="submit">Reservar y Pagar</button>
+        </form>
+    </div>
+
+    <!-- INFORMACIÓN ADICIONAL -->
+    <div class="section">
+        <h2>Información adicional</h2>
+        <p><strong>Horarios:</strong> 24h todos los días.</p>
+        <p><strong>Teléfono de contacto:</strong> 615 536 171</p>
+        <p><strong>Normas del parking:</strong></p>
+        <ul>
+            <li>Prohibido estacionar fuera de las plazas marcadas.</li>
+            <li>No se aceptan animales sueltos.</li>
+            <li>Respeta las indicaciones del personal del parking.</li>
+            <li>La reserva garantiza plaza, pero no lugar específico dentro del parking.</li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+function realizarReserva(event){
+    event.preventDefault();
+    alert("¡Reserva realizada correctamente en Plaza del Pilar! Redirigiendo al pago...");
+    window.location.href = "file:///C:/Users/acher/OneDrive/Escritorio/Curso%2024-25/Lengua%20y%20Literatura/PAGINA%20WEB/Nueva%20carpeta/ParkingPP.html";
+}
+</script>
+
+</body>
+</html>
